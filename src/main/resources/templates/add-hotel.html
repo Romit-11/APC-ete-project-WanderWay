@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Hotel</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Add Hotel</h2>
+    <form th:action="@{/admin/hotels}" th:object="${hotel}" method="post" enctype="multipart/form-data">
+        <label>Hotel Name:</label>
+        <input type="text" th:field="*{name}" required>
+
+        <label>Location:</label>
+        <input type="text" th:field="*{location}" required>
+
+        <label>Price:</label>
+        <input type="number" th:field="*{price}" required>
+
+        <label>Image:</label>
+        <input type="file" name="file" accept="image/*">
+
+        <button type="submit">Add Hotel</button>
+    </form>
+    <a href="/admin/hotels">Back to Hotels</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+body { font-family: Arial, sans-serif; }
+
+/* ===== Global Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #f5f9ff;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+    background: #0d6efd !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #fff !important;
+}
+
+.navbar-nav .nav-link {
+    color: #fff !important;
+    margin-left: 20px;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ffe082 !important;
+}
+
+/* ===== Page Headings ===== */
+h1, h2 {
+    font-weight: 700;
+    color: #0d6efd;
+    margin-bottom: 20px;
+}
+
+/* ===== Forms ===== */
+form {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+form label {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+form input, form textarea {
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+form button {
+    background: #0d6efd;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+
+form button:hover {
+    background: #084298;
+}
+
+/* ===== Cards (Blogs, Hotels, Gallery) ===== */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    border-radius: 12px 12px 0 0;
+    object-fit: cover;
+}
+
+/* ===== Gallery ===== */
+.gallery img {
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* ===== Confirmation Page ===== */
+.confirm-box {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+/* ===== Footer ===== */
+footer {
+    margin-top: 480px;
+    background: #0d6efd;
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+}
+
+/* Make logout button look like other nav links */
+/* Make Logout look exactly like other nav links */
+.logout-btn {
+    color: #fff !important;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.logout-btn:hover {
+    color: #ffe082 !important;
+    background: none !important;
+    border: none !important;
+}
+
+/* Remove form spacing in navbar */
+.navbar form {
+    margin: 0;
+    padding: 0;
+    display: inline;
+}
+
+/* ===== Delete Button Styles ===== */
+.btn-delete {
+    display: inline-block;
+    padding: 8px 14px;
+    background-color: #e74c3c; /* Red */
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s ease-in-out;
+}
+
+.btn-delete:hover {
+    background-color: #c0392b; /* Darker red on hover */
+    color: #fff;
+    transform: scale(1.05);
+}
+

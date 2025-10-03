@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin - Manage Hotels</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Hotels Management</h2>
+
+    <!-- Table of existing hotels -->
+    <table border="1" cellpadding="8">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Preview</th>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Price per Night</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="hotel : ${hotels}">
+            <td th:text="${hotel.id}"></td>
+            <td>
+                <img th:src="@{'/uploads/' + ${hotel.image}}"
+                     width="120" height="80" alt="Hotel"/>
+            </td>
+            <td th:text="${hotel.name}"></td>
+            <td th:text="${hotel.location}"></td>
+            <td th:text="${hotel.pricePerNight}"></td>
+            <td>
+                <a th:href="@{'/admin/hotels/delete/' + ${hotel.id}}" class="btn-delete">Delete</a>
+                <a th:href="@{'/admin/hotels/edit/' + ${hotel.id}}" class="btn-edit">Edit</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h3>Add New Hotel</h3>
+    <form th:action="@{/admin/hotels}" method="post" enctype="multipart/form-data">
+        <label>Name:</label>
+        <input type="text" name="name" required/>
+
+        <label>Location:</label>
+        <input type="text" name="location" required/>
+
+        <label>Price per Night:</label>
+        <input type="number" name="pricePerNight" required/>
+
+        <label>Image:</label>
+        <input type="file" name="imageFile" accept="image/*" required/>
+
+        <button type="submit">Add Hotel</button>
+    </form>
+
+
+    <p><a href="/admin/dashboard">⬅ Back to Dashboard</a></p>
+</div>
+</body>
+</html>

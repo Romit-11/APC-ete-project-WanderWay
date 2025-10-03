@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Hotel</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Edit Hotel</h2>
+
+    <form th:action="@{'/admin/hotels/update/' + ${hotel.id}}"
+          method="post"
+          enctype="multipart/form-data">
+
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name"
+               th:value="${hotel.name}" required/>
+
+        <label for="location">Location:</label>
+        <input type="text" id="location" name="location"
+               th:value="${hotel.location}" required/>
+
+        <label for="pricePerNight">Price per Night:</label>
+        <input type="number" id="pricePerNight" name="pricePerNight"
+               th:value="${hotel.pricePerNight}" required/>
+
+        <label for="imageFile">Current Image:</label><br>
+        <img th:src="@{'/uploads/' + ${hotel.image}}"
+             width="150" height="100" alt="Hotel Preview"/>
+        <br><br>
+
+        <label for="imageFile">Upload New Image (optional):</label>
+        <input type="file" id="imageFile" name="imageFile" accept="image/*"/>
+
+        <br><br>
+        <button type="submit">Update Hotel</button>
+        <a href="/admin/hotels" class="btn-back">Cancel</a>
+    </form>
+</div>
+</body>
+</html>
